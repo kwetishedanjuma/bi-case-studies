@@ -33,3 +33,7 @@ CREATE TABLE stg.delay (
     cause_code    text,
     delay_minutes numeric
 );
+
+SELECT 'punctuality' AS table_name, COUNT(*) FROM stg.punctuality
+UNION ALL SELECT 'cancellations', COUNT(*) FROM stg.cancellations
+UNION ALL SELECT 'delay', COUNT(*) FROM stg.delay;
